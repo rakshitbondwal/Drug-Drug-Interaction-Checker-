@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f4f8;
+  --bg-hover: #f8fafc;
+  --border-color: #e2e8f0;
+  --border-soft: #eef2f6;
+  --text-primary: #0d131d;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+  --accent: #0c7489;
+  --accent-hover: #095b6b;
+  --accent-soft: #e6f4f6;
+  --shimmer-a: #eef1f5;
+  --shimmer-b: #f7f8fa;
+}
+
+html.dark {
+  --bg-canvas: #090b0e;
+  --bg-surface: #11141a;
+  --bg-subtle: #161b22;
+  --bg-hover: #1c222b;
+  --border-color: #262e3b;
+  --border-soft: #1d2430;
+  --text-primary: #f0f2f5;
+  --text-secondary: #9ba3b0;
+  --text-muted: #7d8590;
+  --accent: #22a6b3;
+  --accent-hover: #2bc0cf;
+  --accent-soft: rgba(34, 166, 179, 0.14);
+  --shimmer-a: #161b22;
+  --shimmer-b: #1e2530;
+}
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtle-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes panel-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropdown-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.15;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-a) 25%,
+    var(--shimmer-b) 50%,
+    var(--shimmer-a) 75%
+  );
+  background-size: 200% 100%;
+  animation: subtle-shimmer 1.6s ease-in-out infinite;
+}
+
+.animate-panel-enter {
+  animation: panel-enter 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dropdown-enter {
+  animation: dropdown-enter 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 3.6s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .animate-panel-enter,
+  .animate-fade-up,
+  .animate-dropdown-enter,
+  .animate-pulse-ring,
+  .animate-dash-flow {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
